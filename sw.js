@@ -1,5 +1,5 @@
 // 오프라인용 서비스 워커 (자동 생성) — 인터넷이 되면 새 버전을 받고, 안 되면 저장본으로 실행
-const CACHE = "srm-cbt-f3bfc5758491";
+const CACHE = "srm-cbt-950e33a50d11";
 const FILES = ["./", "index.html", "data.enc", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
