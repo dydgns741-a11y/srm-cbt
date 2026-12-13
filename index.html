@@ -283,24 +283,43 @@
   }
   /* 다크모드: 아이폰 설정(다크 모드)을 따라감 */
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #12151b; --panel: #1b2029; --ink: #e6e9ef; --muted: #9aa3b5; --line: #2f3644;
-            --brand: #5b9bff; --brand-soft: #1e2b44; --ok: #3fbf7a; --ok-soft: #173326;
-            --bad: #ff6b5f; --bad-soft: #3a1d1b; --warn: #e0a84a; --warn-soft: #3a2e17; color-scheme: dark; }
+    :root { --bg: #12151b; --panel: #1b2029; --ink: #e6e9ef; --muted: #a3acbd; --line: #343c4b;
+            --brand: #3d7be0; --brand-soft: #1e2b44; --ok: #22915a; --ok-soft: #16301f;
+            --bad: #d4453b; --bad-soft: #3a1d1b; --warn: #b8801f; --warn-soft: #362a14; color-scheme: dark; }
     header { background: #163a75; }
-    button, .choice, .myans, kbd, .explain, .explain.neutral, input[type=number], textarea.essay, select { background: var(--panel); color: var(--ink); border-color: var(--line); }
-    button.primary { background: var(--brand); color: #0b1220; border-color: var(--brand); }
-    button.danger { color: var(--bad); }
+    a { color: #8cb6ff; }
+    button, .choice, .myans, kbd, .explain, .explain.neutral, input, textarea.essay, select { background: var(--panel); color: var(--ink); border-color: var(--line); }
+    button.primary, .grade button.on, .stab.on, .stabs button.on, .pgrid button.ans { background: var(--brand); color: #fff; border-color: var(--brand); }
+    button.danger { background: transparent; color: #ff8a80; border-color: var(--bad); }
+    .pgrid button.r-ok { background: var(--ok); color: #fff; } .pgrid button.r-bad { background: var(--bad); color: #fff; } .pgrid button.r-mid { background: var(--warn); color: #fff; }
     .choice.correct { background: var(--ok-soft); } .choice.wrong { background: var(--bad-soft); }
-    .choice.correct .cnote, .choice.wrong .cnote, .cnote { color: var(--muted); }
-    .easy { background: #15281c; border-color: #24452f; color: var(--ink); }
+    .cnote, .choice.correct .cnote, .choice.wrong .cnote { color: #c3cad6; border-top-color: rgba(255,255,255,.12); }
+    .nchip.no { background: #343c4b; color: #d6dbe4; }
+    .verdict.none { background: #4b5263; }
+    .exp-text, .sum, .model, .model p, .easy { color: var(--ink); }
+    .model, th, details.detail, .sum tbody tr:nth-child(even) td, .sum code, .sidx, .shit, .oldans, .fm-formula, .freqline { background: #222834; color: var(--ink); }
+    .sum b, .sum th, .model p.lv0 b { color: #a9c7ff; } .sum th { background: var(--brand-soft); }
+    .sum del, .sum .flink { color: #8b93a3; }
+    .sum blockquote { background: #2c2516; } .sum mark { background: #6b5a14; color: #fff; }
+    details > summary { color: #b9c2d2; }
+    .phase.on { background: #1e2b44; } .ditem.done { background: #16301f; }
+    .cf-kind, .pstats span { color: var(--muted); }
+    .easy { background: #15281c; border-color: #24452f; } .easy-h { color: #7fdca6; } .easy-mn { background: #15281c; border-color: #2f5a3c; }
     .tip { background: var(--warn-soft); color: #f0d29a; } .tip.memo { background: #2a2140; color: #d4c2f5; }
-    .kw { background: #262c38; } .kw.hit { background: var(--ok-soft); color: var(--ok); }
-    .cb-mid { background: #3a2e17; color: #f0c56a; }
-    .badge.freq.f2, .freqline.f2 { background: #3a2e17; color: #f0c56a; } .freqline.f3 { background: #3a1d1b; }
-    .sum blockquote { background: #2c2516; }
+    .kw { background: #2a313e; color: #c3cad6; } .kw.hit { background: var(--ok-soft); color: #7fdca6; }
+    .cb-no { background: var(--bad-soft); color: #ff9b92; } .cb-ok { background: var(--ok-soft); color: #7fdca6; } .cb-mid { background: #362a14; color: #f0c56a; }
+    .badge { background: var(--brand-soft); color: #a9c7ff; }
+    .badge.essay { background: #2a2140; color: #d4c2f5; } .badge.short { background: #14302a; color: #7fdcc0; }
+    .badge.trend { background: #2d1f44; color: #d8b4fe; } .badge.jp { background: #3a1d2a; color: #ff9fbd; }
+    .badge.freq.f3 { background: #3a1d1b; color: #ff9b92; } .badge.freq.f2 { background: #362a14; color: #f0c56a; }
+    .badge.freq.f1 { background: #2a313e; color: #c3cad6; } .badge.freq.f0 { background: #222834; color: #8b93a3; }
+    .freqline.f3 { background: #3a1d1b; } .freqline.f3 b { color: #ff9b92; }
+    .freqline.f2 { background: #362a14; } .freqline.f2 b { color: #f0c56a; }
+    .pill.law { background: #14302a; color: #7fdca6; }
     .nag { background: var(--warn-soft); }
-  }
-</style>
+    .stat, .step { color: #a9c7ff; }
+    .fail, .pstats b.bad, table.pdates tr.hot td:last-child { color: #ff8a80; } .pass, .pstats b.ok { color: #7fdca6; }
+  }</style>
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
