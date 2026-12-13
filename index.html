@@ -116,7 +116,7 @@
   .flip-hint { margin-top: 30px; text-align: center; color: var(--brand); font-weight: 600; padding: 18px; border: 2px dashed var(--line); border-radius: 12px; }
   .cb { border-top: 2px dashed var(--line); margin-top: 12px; padding-top: 12px; cursor: default; }
   .cb-ans { font-size: 18px; font-weight: 700; color: var(--ok); margin: 4px 0 10px; line-height: 1.5; }
-  .cbtns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; position: sticky; bottom: 8px; }
+  .cbtns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; position: sticky; bottom: calc(8px + env(safe-area-inset-bottom)); }
   .cbtns button { padding: 14px 4px; font-size: 16px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; border-radius: 12px; }
   .cbtns small { font-size: 12px; font-weight: 400; opacity: .85; }
   .cb-no { background: #fdecec; border-color: var(--bad); color: var(--bad); }
@@ -319,7 +319,7 @@
   const raw = k => btoa(String.fromCharCode(...new Uint8Array(k)));
   const err = t => { document.getElementById("lockErr").textContent = t; };
   let encP = null;
-  const getEnc = () => encP || (encP = fetch("data.enc", { cache: "no-cache" }).then(r => { if (!r.ok) throw 0; return r.json(); }));
+  const getEnc = () => encP || (encP = fetch("data.enc", { cache: "no-cache" }).then(r => { if (!r.ok) throw 0; return r.json(); }).catch(x => { encP = null; throw (x instanceof SyntaxError ? x : 0); }));
   async function open(keyBytes) {
     const enc = await getEnc();
     const k = await crypto.subtle.importKey("raw", keyBytes, "AES-GCM", false, ["decrypt"]);
@@ -345,7 +345,8 @@
     } catch (x) { err(x === 0 ? "데이터를 불러오지 못했습니다. 인터넷 연결을 확인하세요." : "비밀번호가 틀렸습니다."); }
   });
   let saved = null; try { saved = localStorage.getItem(KEY); } catch {}
-  if (saved) open(b64(saved)).catch(() => { try { localStorage.removeItem(KEY); } catch {} err(""); });
+  // 저장된 열쇠가 틀렸을 때만 지움(인터넷 문제면 그대로 두고 안내)
+  if (saved) open(b64(saved)).catch(x => { if (x !== 0) { try { localStorage.removeItem(KEY); } catch {} err(""); } else err("데이터를 불러오지 못했습니다. 인터넷 연결을 확인하세요."); });
   else setTimeout(() => document.getElementById("pw").focus(), 100);
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
