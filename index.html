@@ -99,6 +99,19 @@
   .ditem.done { background: #eef8f2; border-color: var(--ok); }
   .ditem.done .dnum { background: var(--ok); }
   .ditem.cur { border: 2px solid var(--brand); }
+  ul.plist { margin: 6px 0; padding-left: 20px; }
+  ul.plist li { margin: 6px 0; line-height: 1.65; }
+  .pstats { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin: 6px 0 10px; }
+  .pstats > div { border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+  .pstats b { font-size: 22px; } .pstats span { margin-left: 2px; color: #667; }
+  .pstats b.ok { color: var(--ok); } .pstats b.bad { color: var(--bad); }
+  .phase { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 8px 0; }
+  .phase.on { border: 2px solid var(--brand); background: #f3f7ff; }
+  .phase.past { opacity: .6; }
+  .ph-goal { margin: 4px 0; }
+  table.pdates td { padding: 8px 6px; vertical-align: top; }
+  table.pdates tr.hot td:last-child { color: var(--bad); font-weight: 700; }
+  table.pdates tr.past { opacity: .5; }
   .pgrid button.ans { background: var(--brand); color: #fff; border-color: var(--brand); }
   .pgrid button.cur { outline: 2px solid var(--ink); outline-offset: 1px; }
   .pgrid button.flag::after { content: ""; position: absolute; top: 2px; right: 2px; width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
