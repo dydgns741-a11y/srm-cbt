@@ -120,6 +120,25 @@
   .gl-term { font-size: 18px; color: var(--brand); }
   :root { --bad-ink: var(--bad); --warn-ink: var(--warn); --ok-ink: var(--ok); }
   @media (prefers-color-scheme: dark) { :root { --bad-ink: #f2857b; --warn-ink: #e0a84a; --ok-ink: #4cc08a; } }
+  /* 🎧 듣기 플레이어 */
+  .player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--panel); color: var(--ink); border-top: 1px solid var(--line);
+            box-shadow: 0 -4px 14px rgba(0,0,0,.14); padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); }
+  .player > * { max-width: 760px; margin-left: auto; margin-right: auto; }
+  .pl-top { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 4px; }
+  .pl-t { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 700; }
+  .pl-x { padding: 2px 10px; }
+  .player .bar { height: 4px; }
+  .pl-now { font-size: 15px; line-height: 1.5; margin: 6px auto; min-height: 3em; max-height: 4.5em; overflow: hidden; }
+  .pl-btns { display: flex; gap: 6px; align-items: center; }
+  .pl-btns button { padding: 8px 0; font-size: 19px; flex: 1; }
+  .pl-btns button.pl-s { font-size: 14px; }
+  body.has-player main { padding-bottom: 190px; }
+  body.has-player .cbtns { bottom: calc(180px + env(safe-area-inset-bottom)); }
+  .script p { font-size: 16px; line-height: 1.9; margin: 0 0 12px; }
+  .script span.s { cursor: pointer; border-radius: 4px; }
+  .script span.s.now { background: var(--warn-soft); box-shadow: 0 0 0 2px var(--warn-soft); }
+  .script > summary { cursor: pointer; margin: 6px 0; }
+  .ditem .heard { color: var(--ok-ink); }
   .wk-sub { margin: 10px 0 12px; }
   .wk-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
   .wk-row:last-child { border-bottom: 0; }
@@ -385,6 +404,7 @@
   <div class="err" id="lockErr"></div>
 </div>
 </main>
+<div id="player" class="player hidden"></div>
 <script>
 "use strict";
 (() => {
