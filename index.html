@@ -118,6 +118,28 @@
   .fig-svg svg { width: 100%; height: auto; max-height: 70vh; color: var(--ink); display: block; }
   .easy-card p { font-size: 16.5px; line-height: 1.85; margin: 0 0 10px; }
   .gl-term { font-size: 18px; color: var(--brand); }
+  :root { --bad-ink: var(--bad); --warn-ink: var(--warn); --ok-ink: var(--ok); }
+  @media (prefers-color-scheme: dark) { :root { --bad-ink: #f2857b; --warn-ink: #e0a84a; --ok-ink: #4cc08a; } }
+  .wk-sub { margin: 10px 0 12px; }
+  .wk-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .wk-row:last-child { border-bottom: 0; }
+  .wk-chart { width: 100%; height: auto; color: var(--ink); display: block; }
+  .wk-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--ink); margin-top: 4px; }
+  .wk-legend i { display: inline-block; width: 12px; height: 3px; vertical-align: middle; margin-right: 4px; }
+  .rad-link { border-left: 4px solid var(--brand); }
+  .skel { border: 2px solid var(--brand); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; background: var(--panel); }
+  .skel-h { font-weight: 700; color: var(--brand); margin-bottom: 4px; }
+  .skel ol { margin: 4px 0 6px; padding-left: 22px; }
+  .skel li { margin: 4px 0; line-height: 1.6; font-weight: 600; }
+  .skel-must { font-size: 13px; margin: 4px 0; line-height: 2; }
+  .skel-must .chip { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; }
+  .skel-hook { font-size: 14px; margin-top: 4px; }
+  .et-q { font-size: 15px; line-height: 1.6; }
+  .et-done { opacity: .75; }
+  .et-hidden { position: relative; cursor: pointer; }
+  .et-hidden .skel { filter: blur(7px); user-select: none; }
+  .et-hidden::after { content: "👆 눌러서 답 보기"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--ink); }
+  .tabs button { flex: 1; }
   .grade button, .pgrid button { min-height: 40px; }
   .fm-item { cursor: pointer; } .fm-name { font-weight: 700; font-size: 17px; }
   .fm-ex { border: 1px dashed var(--line); border-radius: 10px; padding: 10px; margin: 8px 0; }
