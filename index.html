@@ -115,6 +115,19 @@
   .quick button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; font-size: 22px; min-height: 64px; }
   .quick button span { font-size: 13px; }
   .nag { border: 2px solid var(--warn); background: var(--warn-soft); }
+  /* ✅ 오늘 할 일 */
+  .todo-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .todo-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+  .todo-item.done { background: var(--ok-soft); border-color: transparent; }
+  .todo-item.opt { border-style: dashed; }
+  .todo-item .ck { font-size: 20px; width: 26px; text-align: center; flex: none; }
+  .todo-item .tx { flex: 1; min-width: 0; line-height: 1.45; }
+  .todo-item .tx b { display: block; }
+  .todo-item button { flex: none; padding: 8px 12px; }
+  details.more { margin-top: 10px; } details.more > summary { cursor: pointer; color: var(--brand); padding: 6px 0; }
+  details.more .quick { margin-top: 6px; }
+  /* ⚠ 답의 근거가 교재·법령이 아닌 문항 */
+  .basis { margin-top: 10px; font-size: 13.5px; line-height: 1.55; padding: 8px 12px; border-radius: 8px; background: var(--warn-soft); border: 1px solid #edd48a; color: #5c4300; }
   .fig-svg svg { width: 100%; height: auto; max-height: 70vh; color: var(--ink); display: block; }
   .easy-card p { font-size: 16.5px; line-height: 1.85; margin: 0 0 10px; }
   .gl-term { font-size: 18px; color: var(--brand); }
@@ -361,6 +374,7 @@
     .freqline.f2 { background: #362a14; } .freqline.f2 b { color: #f0c56a; }
     .pill.law { background: #14302a; color: #7fdca6; }
     .nag { background: var(--warn-soft); }
+    .basis { border-color: #6b5320; color: #f0d29a; }
     .stat, .step { color: #a9c7ff; }
     .fail, .pstats b.bad, table.pdates tr.hot td:last-child { color: #ff8a80; } .pass, .pstats b.ok { color: #7fdca6; }
   }</style>
