@@ -40,7 +40,7 @@
   @media (max-width: 820px) { .exam { grid-template-columns: 1fr; } }
   .qhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
   .badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); margin-right: 4px; }
-  .badge.gichul { background: var(--warn-soft); color: var(--warn); }
+  .badge.gichul { background: var(--warn-soft); color: #8f5d10; }
   .badge.essay { background: #efe7fb; color: #6b3fb5; }
   .qtext { font-size: 18px; font-weight: 600; margin: 8px 0 16px; white-space: pre-wrap; }
   .choice { display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left; margin-bottom: 10px;
@@ -160,6 +160,14 @@
   .kw-sess { margin-top: 12px; } .kw-sh { font-weight: 700; }
   ol.kw-list { margin: 4px 0 0; padding-left: 26px; } ol.kw-list li { margin: 6px 0; line-height: 1.55; overflow-wrap: anywhere; }
   .kw-th { overflow-wrap: anywhere; }
+  .kw-acc { font-weight: 700; font-size: 14px; min-width: 40px; text-align: right; white-space: nowrap; }
+  .kw-acc.muted { font-weight: 400; font-size: 13px; }
+  .drill-q { font-size: 17px; line-height: 1.7; font-weight: 600; margin: 12px 0; overflow-wrap: anywhere; }
+  .drill-in { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 6px; }
+  .drill-in input { font: inherit; font-size: 18px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
+  .drill-in .mant { width: 130px; } .drill-in .expo { width: 60px; text-align: center; }
+  .drill-steps div { padding: 7px 0; border-bottom: 1px dashed var(--line); line-height: 1.65; overflow-wrap: anywhere; }
+  .drill-steps div:last-child { border-bottom: 0; font-weight: 700; }
   button.kw-go { margin-left: 4px; padding: 2px 9px; }
   .kwhits { margin-top: 4px; font-size: 13px; }
   .quick button.wide { grid-column: 1 / -1; flex-direction: row; justify-content: center; gap: 8px; min-height: 48px; font-size: 20px; }
@@ -238,7 +246,7 @@
   .badge.freq.f3 { background: #ffe1dc; color: #b3261e; }
   .badge.freq.f2 { background: #fff0cc; color: #8a5a00; }
   .badge.freq.f1 { background: #eef1f6; color: #4a5263; }
-  .badge.freq.f0 { background: #f5f6f8; color: #9aa1ad; }
+  .badge.freq.f0 { background: #f5f6f8; color: #737c8c; }
   .badge.jp { background: #fdeef2; color: #a3214b; }
   .easy { background: #f2fbf4; border: 1px solid #cfe9d6; border-radius: 10px; padding: 12px 14px; font-size: 16px; line-height: 1.8; color: #1f2a24; }
   .easy p { margin: 0 0 6px; }
@@ -353,7 +361,7 @@
             --brand: #3d7be0; --brand-soft: #1e2b44; --ok: #22915a; --ok-soft: #16301f;
             --bad: #d4453b; --bad-soft: #3a1d1b; --warn: #b8801f; --warn-soft: #362a14; color-scheme: dark; }
     header { background: #163a75; }
-    a { color: #8cb6ff; }
+    a, .sum a { color: #8cb6ff; }
     button, .choice, .myans, kbd, .explain, .explain.neutral, input, textarea.essay, select { background: var(--panel); color: var(--ink); border-color: var(--line); }
     button.primary, .grade button.on, .stab.on, .stabs button.on, .pgrid button.ans { background: var(--brand); color: #fff; border-color: var(--brand); }
     button.danger { background: transparent; color: #ff8a80; border-color: var(--bad); }
@@ -378,7 +386,7 @@
     .badge.essay { background: #2a2140; color: #d4c2f5; } .badge.short { background: #14302a; color: #7fdcc0; }
     .badge.trend { background: #2d1f44; color: #d8b4fe; } .badge.jp { background: #3a1d2a; color: #ff9fbd; }
     .badge.freq.f3 { background: #3a1d1b; color: #ff9b92; } .badge.freq.f2 { background: #362a14; color: #f0c56a; }
-    .badge.freq.f1 { background: #2a313e; color: #c3cad6; } .badge.freq.f0 { background: #222834; color: #8b93a3; }
+    .badge.freq.f1 { background: #2a313e; color: #c3cad6; } .badge.freq.f0 { background: #222834; color: #8b93a3; } .badge.gichul { color: #e0a84a; }
     .freqline.f3 { background: #3a1d1b; } .freqline.f3 b { color: #ff9b92; }
     .freqline.f2 { background: #362a14; } .freqline.f2 b { color: #f0c56a; }
     .pill.law { background: #14302a; color: #7fdca6; }
